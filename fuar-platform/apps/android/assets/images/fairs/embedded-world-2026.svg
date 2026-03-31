@@ -1,0 +1,42 @@
+<svg width="1200" height="675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-embedded" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#047857;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="675" fill="url(#grad-embedded)"/>
+  
+  <!-- Circuit board pattern -->
+  <rect x="50" y="100" width="100" height="4" fill="white" opacity="0.1"/>
+  <rect x="50" y="100" width="4" height="80" fill="white" opacity="0.1"/>
+  <circle cx="50" cy="180" r="8" fill="white" opacity="0.2"/>
+  
+  <rect x="1050" y="500" width="100" height="4" fill="white" opacity="0.1"/>
+  <rect x="1146" y="500" width="4" height="80" fill="white" opacity="0.1"/>
+  <circle cx="1150" cy="580" r="8" fill="white" opacity="0.2"/>
+  
+  <rect x="200" y="550" width="80" height="4" fill="white" opacity="0.1"/>
+  <rect x="276" y="550" width="4" height="60" fill="white" opacity="0.1"/>
+  
+  <!-- Icon background -->
+  <circle cx="600" cy="280" r="80" fill="white" opacity="0.15" filter="url(#shadow)"/>
+  
+  <!-- Icon -->
+  <text x="600" y="320" font-size="80" text-anchor="middle" fill="white" opacity="0.9">🔌</text>
+  
+  <!-- Fair name -->
+  <text x="600" y="450" font-size="64" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)" font-family="Arial, sans-serif">
+    EMBEDDED WORLD
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="510" font-size="32" text-anchor="middle" fill="white" opacity="0.9" font-family="Arial, sans-serif">
+    Embedded Systems Conference • Nuremberg
+  </text>
+</svg>

@@ -1,0 +1,35 @@
+<svg width="1200" height="675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-texworld" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="675" fill="url(#grad-texworld)"/>
+  
+  <!-- Fabric pattern overlay -->
+  <path d="M0,0 Q300,100 600,0 T1200,0 L1200,100 Q900,200 600,100 T0,100 Z" fill="white" opacity="0.05"/>
+  <path d="M0,200 Q300,300 600,200 T1200,200 L1200,300 Q900,400 600,300 T0,300 Z" fill="white" opacity="0.05"/>
+  <path d="M0,400 Q300,500 600,400 T1200,400 L1200,500 Q900,600 600,500 T0,500 Z" fill="white" opacity="0.05"/>
+  
+  <!-- Icon background -->
+  <circle cx="600" cy="280" r="80" fill="white" opacity="0.15" filter="url(#shadow)"/>
+  
+  <!-- Icon -->
+  <text x="600" y="320" font-size="80" text-anchor="middle" fill="white" opacity="0.9">👗</text>
+  
+  <!-- Fair name -->
+  <text x="600" y="450" font-size="72" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)" font-family="Arial, sans-serif">
+    TEXWORLD PARIS
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="510" font-size="32" text-anchor="middle" fill="white" opacity="0.9" font-family="Arial, sans-serif">
+    International Textile Trade Fair
+  </text>
+</svg>

@@ -1,0 +1,39 @@
+<svg width="1200" height="675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-motek" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563EB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1D4ED8;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="675" fill="url(#grad-motek)"/>
+  
+  <!-- Robot arm pattern -->
+  <line x1="100" y1="150" x2="200" y2="100" stroke="white" stroke-width="6" opacity="0.1" stroke-linecap="round"/>
+  <line x1="200" y1="100" x2="280" y2="180" stroke="white" stroke-width="6" opacity="0.1" stroke-linecap="round"/>
+  <circle cx="200" cy="100" r="10" fill="white" opacity="0.15"/>
+  
+  <line x1="1000" y1="550" x2="1100" y2="500" stroke="white" stroke-width="6" opacity="0.1" stroke-linecap="round"/>
+  <line x1="1100" y1="500" x2="1150" y2="580" stroke="white" stroke-width="6" opacity="0.1" stroke-linecap="round"/>
+  <circle cx="1100" cy="500" r="10" fill="white" opacity="0.15"/>
+  
+  <!-- Icon background -->
+  <circle cx="600" cy="280" r="80" fill="white" opacity="0.15" filter="url(#shadow)"/>
+  
+  <!-- Icon -->
+  <text x="600" y="320" font-size="80" text-anchor="middle" fill="white" opacity="0.9">🤖</text>
+  
+  <!-- Fair name -->
+  <text x="600" y="450" font-size="96" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)" font-family="Arial, sans-serif">
+    MOTEK
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="510" font-size="32" text-anchor="middle" fill="white" opacity="0.9" font-family="Arial, sans-serif">
+    Assembly & Automation Technology • Stuttgart
+  </text>
+</svg>

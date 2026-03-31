@@ -1,0 +1,46 @@
+<svg width="1200" height="675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D97706;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="675" fill="url(#grad-light)"/>
+  
+  <!-- Light rays -->
+  <polygon points="600,0 550,300 650,300" fill="white" opacity="0.1"/>
+  <polygon points="600,0 500,350 700,350" fill="white" opacity="0.05"/>
+  
+  <!-- Glow circles -->
+  <circle cx="200" cy="200" r="60" fill="white" opacity="0.15" filter="url(#glow)"/>
+  <circle cx="1000" cy="500" r="80" fill="white" opacity="0.15" filter="url(#glow)"/>
+  <circle cx="100" cy="500" r="40" fill="white" opacity="0.1" filter="url(#glow)"/>
+  
+  <!-- Icon background -->
+  <circle cx="600" cy="280" r="80" fill="white" opacity="0.2" filter="url(#shadow)"/>
+  
+  <!-- Icon -->
+  <text x="600" y="320" font-size="80" text-anchor="middle" fill="white" opacity="0.9">💡</text>
+  
+  <!-- Fair name -->
+  <text x="600" y="450" font-size="64" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)" font-family="Arial, sans-serif">
+    LIGHT + BUILDING
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="510" font-size="32" text-anchor="middle" fill="white" opacity="0.9" font-family="Arial, sans-serif">
+    Lighting & Building Services • Frankfurt
+  </text>
+</svg>

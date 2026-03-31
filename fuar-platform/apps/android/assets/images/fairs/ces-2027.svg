@@ -1,0 +1,40 @@
+<svg width="1200" height="675" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad-ces-2027" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#16213e;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="675" fill="url(#grad-ces-2027)"/>
+  
+  <!-- Pattern overlay - tech lines -->
+  <line x1="0" y1="100" x2="400" y2="100" stroke="#00d9ff" stroke-width="2" opacity="0.3"/>
+  <line x1="800" y1="200" x2="1200" y2="200" stroke="#00d9ff" stroke-width="2" opacity="0.3"/>
+  <line x1="0" y1="500" x2="300" y2="500" stroke="#ff0080" stroke-width="2" opacity="0.3"/>
+  <line x1="900" y1="600" x2="1200" y2="600" stroke="#ff0080" stroke-width="2" opacity="0.3"/>
+  
+  <!-- Glowing circles -->
+  <circle cx="150" cy="150" r="100" fill="#00d9ff" opacity="0.1"/>
+  <circle cx="1050" cy="550" r="120" fill="#ff0080" opacity="0.1"/>
+  
+  <!-- Icon background -->
+  <circle cx="600" cy="280" r="80" fill="#00d9ff" opacity="0.2" filter="url(#shadow)"/>
+  
+  <!-- Icon -->
+  <text x="600" y="320" font-size="80" text-anchor="middle" fill="white" opacity="0.9">🖥️</text>
+  
+  <!-- Fair name -->
+  <text x="600" y="450" font-size="96" font-weight="bold" text-anchor="middle" fill="white" filter="url(#shadow)" font-family="Arial, sans-serif">
+    CES 2027
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="600" y="510" font-size="32" text-anchor="middle" fill="#00d9ff" opacity="0.9" font-family="Arial, sans-serif">
+    Consumer Electronics Show • Las Vegas
+  </text>
+</svg>

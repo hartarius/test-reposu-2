@@ -1,0 +1,166 @@
+# iOS Build Workflow
+# Builds Swift/SwiftUI app for iOS
+
+name: iOS Build
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'apps/ios/**'
+      - '.github/workflows/ios-build.yml'
+  
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/ios/**'
+  
+  workflow_dispatch:
+    inputs:
+      build_type:
+        description: 'Build type'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+
+env:
+  XCODE_VERSION: '15.2'
+
+jobs:
+  build:
+    name: Build iOS App
+    runs-on: macos-14
+    timeout-minutes: 45
+    
+    defaults:
+      run:
+        working-directory: apps/ios
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Select Xcode version
+        run: sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      
+      - name: Show Xcode version
+        run: xcodebuild -version
+      
+      - name: Cache Swift packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Developer/Xcode/DerivedData/**/SourcePackages
+            .build
+          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+      
+      - name: Resolve Swift packages
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project FairTracker/FairTracker.xcodeproj \
+            -scheme FairTracker
+      
+      - name: Build (Debug)
+        if: github.event.inputs.build_type != 'release'
+        run: |
+          xcodebuild build \
+            -project FairTracker/FairTracker.xcodeproj \
+            -scheme FairTracker \
+            -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 15 Pro' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
+      
+      - name: Run Tests
+        run: |
+          xcodebuild test \
+            -project FairTracker/FairTracker.xcodeproj \
+            -scheme FairTracker \
+            -destination 'platform=iOS Simulator,name=iPhone 15 Pro' \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/TestResults.xcresult \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
+      
+      - name: Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-test-results
+          path: apps/ios/build/TestResults.xcresult
+          retention-days: 7
+
+  # Build for App Store (release only)
+  build-release:
+    name: Build iOS Release
+    runs-on: macos-14
+    timeout-minutes: 60
+    if: github.event.inputs.build_type == 'release'
+    needs: build
+    
+    defaults:
+      run:
+        working-directory: apps/ios
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Select Xcode version
+        run: sudo xcode-select -s /Applications/Xcode_${{ env.XCODE_VERSION }}.app
+      
+      - name: Install Apple Certificate
+        env:
+          CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          # Create keychain
+          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          
+          # Import certificate
+          echo "$CERTIFICATE_BASE64" | base64 --decode > certificate.p12
+          security import certificate.p12 -k build.keychain -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
+      
+      - name: Install Provisioning Profile
+        env:
+          PROVISIONING_PROFILE_BASE64: ${{ secrets.APPLE_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          echo "$PROVISIONING_PROFILE_BASE64" | base64 --decode > ~/Library/MobileDevice/Provisioning\ Profiles/profile.mobileprovision
+      
+      - name: Build Archive
+        run: |
+          xcodebuild archive \
+            -project FairTracker/FairTracker.xcodeproj \
+            -scheme FairTracker \
+            -configuration Release \
+            -archivePath build/FairTracker.xcarchive \
+            -destination 'generic/platform=iOS'
+      
+      - name: Export IPA
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath build/FairTracker.xcarchive \
+            -exportPath build/Export \
+            -exportOptionsPlist ExportOptions.plist
+      
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-ipa-release
+          path: apps/ios/build/Export/*.ipa
+          retention-days: 30
+      
+      - name: Cleanup Keychain
+        if: always()
+        run: security delete-keychain build.keychain
